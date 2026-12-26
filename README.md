@@ -1,182 +1,183 @@
+# SOC Toolkit
+
 [![Made with Python](https://img.shields.io/badge/Made%20with-Python-blue.svg?style=flat-square)](https://www.python.org/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-green.svg?style=flat-square)](https://github.com/ChayanPanchal/SOC-Toolkit/pulls)
-[![GitHub contributors](https://img.shields.io/github/contributors/ChayanPanchal/SOC-Toolkit.svg?style=flat-square)](https://github.com/ChayanPanchal/SOC-Toolkit/graphs/contributors)
 [![Built for SOC Analysts](https://img.shields.io/badge/Built%20for-SOC%20Analysts-olive.svg?style=flat-square)](https://github.com/ChayanPanchal/SOC-Toolkit)
 
+## Overview
 
+SOC Toolkit helps SOC analysts automate routine parts of their workflow. By handling common checks, it leaves more time for in-depth analysis.
 
-# Overview
-
-SOC Toolkit is a tool built to help SOC analysts automate parts of their workflow. It aims to handle as many routine checks as possible, freeing analysts to spend more time on in-depth analysis without extending their working time. Many of SOC Toolkit's features are described in more detail below.
-
-SOC Toolkit is based on Sooty, an open-source tool for SOC analysts.
-
-
+SOC Toolkit is based on [Sooty](https://github.com/TheresAFewConors/Sooty), an open-source tool for SOC analysts.
 
 ## Contents
- - [Current Features](#sooty-can-currently)
- - [Requirements & Installation](#requirements-and-installation)
- - [Development](#development)
- - [Changelog](#changelog)
- - [Roadmap](#roadmap)
- - [Contributors](#contributors)
- 
- 
-![](readmeimages/repcheck.gif)
 
+- [Features](#features)
+- [Menu layout](#menu-layout)
+- [Requirements and installation](#requirements-and-installation)
+- [Running with Docker](#running-with-docker)
+- [Changelog](#changelog)
+- [Roadmap](#roadmap)
+- [Credits](#credits)
 
-## SOC Toolkit can currently:
+![Reputation checker demo](readmeimages/repcheck.gif)
+
+## Features
+
+### URLs and decoding
 
 - Sanitise URLs so they are safe to include in emails
-- Perform DNS and reverse DNS lookups
-- Run reputation checks using:
-  - [VirusTotal](https://www.virustotal.com)
-  - [BadIPs](https://www.badips.com/)
-  - [AbuseIPDB](https://www.abuseipdb.com/)
-- Flag addresses potentially linked to malicious activity, spam or web bots using:
-  - [Botvrij.eu](https://botvrij.eu)
-  - [myip.ms](https://myip.ms)
-  - [FireHOL](https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/nixspam.ipset)
-- Check whether an IP address is a Tor exit node
 - Decode Proofpoint URLs, UTF-8 encoded URLs, Office SafeLinks, Base64 strings and Cisco Type 7 passwords
-- Generate file hashes and check them against VirusTotal (see requirements)
-- Perform WHOIS lookups
-- Check usernames and email addresses for known breaches with [Have I Been Pwned](https://haveibeenpwned.com) (see requirements)
-- Analyse emails to extract URLs, email addresses and header information
-- Extract IP addresses from emails
 - Expand shortened URLs (limited to 10 requests per hour)
-- Retrieve reputation reports from [URLScan.io](https://urlscan.io)
-- Check email addresses for known malicious activity and report on domain reputation using [EmailRep.io](https://emailrep.io)
-- Create dynamic email templates for phishing triage responses (.msg only; .eml support is planned)
-- Enrich phishing analysis with Have I Been Pwned data, showing whether, when and where an address was compromised (API key required)
-- Submit URLs to [PhishTank](https://www.phishtank.com/) (see requirements)
 - Analyse URLs with the command-line version of [Unfurl](https://github.com/obsidianforensics/unfurl)
 
-See below for the full list and layout of available tools.
-  
-```
-└── Main Menu
-   ├── Sanitize URL's for use in emails
-   |  └── URL Sanitizing Tool
-   ├── Decoders
-   |   ├── ProofPoint Decoder
-   |   ├── URL Decoder
-   |   ├── Office Safelinks Decoder
-   |   ├── URL Unshortener
-   |   ├── Base 64 Decoder
-   |   ├── Cisco Password 7 Decoder
-   |   └── Unfurl URL
-   ├── Reputation Checker
-   |   └── Reputation Checker for IP's, URL's or email addresses
-   ├── DNS Tools
-   |   ├── Reverse DNS Lookup
-   |   ├── DNS Lookup
-   |   └── WhoIs Lookup
-   ├── Hashing Functions
-   |   ├── Hash a File
-   |   ├── Hash a Text Input
-   |   ├── Check a hash for known malicious activity
-   |   └── Hash a file and check for known malicious activity
-   ├── Phishing Analysis
-   |   ├── Analyze an Email
-   |   ├── Analyze an email address for known malicious activity
-   |   ├── Generate an email template based on analysis
-   |   ├── Analyze a URL with Phishtank
-   |   └── HaveIBeenPwned Lookup
-   ├── URL Scan
-   |   └── URLScan.io lookup
-   ├── Extra's
-   |   ├── About
-   |   ├── Contributors
-   |   ├── Version
-   |   ├── Wiki
-   |   └── Github Repo
-   └── Exit
-```
-![](https://github.com/TheresAFewConors/Sooty/blob/master/readmeimages/unfurl.PNG)
+### Reputation and threat intelligence
 
-![](readmeimages/email_analysis.gif)
+- Run reputation checks with [VirusTotal](https://www.virustotal.com), [BadIPs](https://www.badips.com/) and [AbuseIPDB](https://www.abuseipdb.com/)
+- Flag addresses potentially linked to malicious activity, spam or web bots using [Botvrij.eu](https://botvrij.eu), [myip.ms](https://myip.ms) and [FireHOL](https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/nixspam.ipset)
+- Check whether an IP address is a Tor exit node
+- Retrieve reputation reports from [URLScan.io](https://urlscan.io)
+- Submit URLs to [PhishTank](https://www.phishtank.com/)
+
+### DNS and file analysis
+
+- Perform DNS, reverse DNS and WHOIS lookups
+- Hash files and text, and check hashes against VirusTotal
+
+### Phishing analysis
+
+- Extract URLs, email addresses, IP addresses and header information from emails
+- Check email addresses for malicious activity and domain reputation with [EmailRep.io](https://emailrep.io)
+- Check whether, when and where an address was exposed in a breach with [Have I Been Pwned](https://haveibeenpwned.com)
+- Generate email templates for phishing triage responses (`.msg` only; `.eml` support is planned)
+
+Some features require [API keys](#requirements-and-installation).
+
+## Menu layout
+
+```text
+Main Menu
+├── Sanitise URLs for use in emails
+│   └── URL Sanitising Tool
+├── Decoders
+│   ├── Proofpoint Decoder
+│   ├── URL Decoder
+│   ├── Office SafeLinks Decoder
+│   ├── URL Unshortener
+│   ├── Base64 Decoder
+│   ├── Cisco Password 7 Decoder
+│   └── Unfurl URL
+├── Reputation Checker
+│   └── Check IPs, URLs or email addresses
+├── DNS Tools
+│   ├── Reverse DNS Lookup
+│   ├── DNS Lookup
+│   └── WHOIS Lookup
+├── Hashing Functions
+│   ├── Hash a File
+│   ├── Hash a Text Input
+│   ├── Check a Hash for Malicious Activity
+│   └── Hash a File and Check It
+├── Phishing Analysis
+│   ├── Analyse an Email
+│   ├── Analyse an Email Address
+│   ├── Generate an Email Template
+│   ├── Analyse a URL with PhishTank
+│   └── Have I Been Pwned Lookup
+├── URL Scan
+│   └── URLScan.io Lookup
+├── Extras
+│   ├── About
+│   ├── Contributors
+│   ├── Version
+│   ├── Wiki
+│   └── GitHub Repo
+└── Exit
+```
+
+![Unfurl output](readmeimages/unfurl.PNG)
+
+![Email analysis demo](readmeimages/email_analysis.gif)
 
 ## Requirements and installation
 
-- Install [Python 3.x](https://www.python.org/).
-- Install the dependencies:
-  ```bash
-  pip install -r requirements.txt
-  ```
-- From the main project directory, launch the tool:
-  ```bash
-  python Sooty.py
-  ```
-- API keys are needed for full functionality. SOC Toolkit still runs without them, but the related features won't be available. You can get keys here:
-  - [VirusTotal](https://developers.virustotal.com/reference)
-  - [URLScan.io](https://urlscan.io/about-api/)
-  - [AbuseIPDB](https://www.abuseipdb.com/api)
-  - [Have I Been Pwned](https://haveibeenpwned.com/API/Key)
-  - [PhishTank](https://www.phishtank.com/api_info.php)
-  - [EmailRep](https://emailrep.io/key)
-- Add your keys to `example_config.yaml`, then rename the file to `config.yaml`.
-- For PhishTank support, also enter a unique app name in `config.yaml`.
- 
-![](readmeimages/example_config.png)
+1. Install [Python 3.x](https://www.python.org/).
+2. Install the dependencies:
 
-## Launch with Docker
-- docker build -t sooty . && docker run --rm -it sooty 
- 
- <!-- - To use the Hash comparison with VirusTotal requires an [API key](https://developers.virustotal.com/reference), replace the key `VT_API_KEY` in the code with your own key. The tool will still function without this key, however this feature will not work.
- - To use the Reputation Checker with AbuseIPDB requires an [API Key](https://www.abuseipdb.com/api), replace the key `AB_API_KEY` in the code with your own key. The tool will still function without this key, however this feature will not work.
- - To use the URLScan.io checker function with URLScan requires an [API Key](https://urlscan.io/about-api/), replace the key `URLSCAN_IO_KEY` in the code with your own key. The tool will still function without this key, however this feature will not work. 
- - Use of the HaveIBeenPwned functionality requires an [API Key](https://haveibeenpwned.com/API/Key), replace the key `HIBP_API_KEY` in the code with your own key. The tool will still function without this key, however this feature will not work. -->
- 
+   ```bash
+   pip install -r requirements.txt
+   ```
 
+3. Add your API keys to `example_config.yaml`, then rename it to `config.yaml`. For PhishTank, also enter a unique app name.
 
- 
+   ![Example configuration](readmeimages/example_config.png)
+
+4. From the main project directory, launch the tool:
+
+   ```bash
+   python Sooty.py
+   ```
+
+The tool runs without API keys, but the related features won't be available.
+
+| Service | Get a key |
+|---|---|
+| VirusTotal | [API reference](https://developers.virustotal.com/reference) |
+| URLScan.io | [API information](https://urlscan.io/about-api/) |
+| AbuseIPDB | [API page](https://www.abuseipdb.com/api) |
+| Have I Been Pwned | [API key](https://haveibeenpwned.com/API/Key) |
+| PhishTank | [API information](https://www.phishtank.com/api_info.php) |
+| EmailRep | [Request a key](https://emailrep.io/key) |
+
+## Running with Docker
+
+```bash
+docker build -t soc-toolkit .
+docker run --rm -it soc-toolkit
+```
+
 ## Changelog
 
+Versions up to 1.3 are inherited from Sooty.
 
-#### Version 1.3 - The Templating Update
- - Added first iteration of dynamic email templates that generate based on Sooty's analysis, example below:
-![](readmeimages/templateGen.PNG)
-- Docker Image added
-- Unfurl added 
+### 1.3: Templating update
 
-#### Version 1.2 - The Phishing Update
- - Added first iteration of the Phishing tool.
- - Able to analyze an email (outlook / .msg only tested at the moment) and retrieve emails, urls (Proofpoint decode if necessary) and extract info from headers. 
- - Extract IP's from body of email.
- - Reputation check on sender of email, and provide enriched information.
+- Added dynamic email templates based on the tool's analysis
+- Added a Docker image
+- Added Unfurl
 
-#### Version 1.1 - The Reputation Update
- - Improved Rep Checker
- - Added HaveIBeenPwned Functionality
- - Added DNS Tools and WhoIs Functionality
- - Added Hash and VirusTotal Checkers
- - Added Abuse IPDB, Tor Exit Node, BadIP's to Reputation Checker
- 
-#### Version 1.0
- - Initial Release
- - URL and Proofpoint Decoder
- - Initial implementation of Reputation Checker
- - Sanitize links to be safe for email
+![Email template generation](readmeimages/templateGen.PNG)
 
+### 1.2: Phishing update
 
+- Added the first version of the phishing tool
+- Added analysis of Outlook `.msg` emails, including URL, address and header extraction
+- Added IP extraction from email bodies
+- Added reputation checks and enrichment for email senders
+
+### 1.1: Reputation update
+
+- Improved the reputation checker
+- Added Have I Been Pwned, DNS, WHOIS, hashing and VirusTotal features
+- Added AbuseIPDB, Tor exit node and BadIPs checks
+
+### 1.0: Initial release
+
+- URL and Proofpoint decoders
+- First version of the reputation checker
+- URL sanitising for email
 
 ## Roadmap
-  This is an outline of what features *will* be coming in future versions.
-  
-#### Version 1.2 - The Phishing Update
-  - Scan email attachments for malicious content, macros, files, scan hashes, etc.
 
-#### Version 1.3 - The Templating Update
- - ~~Add dynamic email templates that generate based on Sooty's analysis.~~ Edit: Added
- - Verify MX Records
- - Perform DKIM Verification
+Planned features:
 
-#### Version 1.4 - The PCAP Analysis Update
-- Add ability to analyze .pcap files and provide concise, enriched information.
+- [ ] Scan email attachments for malicious files and macros, including hash checks
+- [ ] Verify MX records
+- [ ] Perform DKIM verification
+- [ ] Analyse `.pcap` files and summarise the findings
+- [ ] Add a "New Case" feature that saves output to a text file
 
-#### Version 1.x - The Case Update
-  - Add a 'New Case' Feature, allowing output of the tool to be output to a txt file.
+## Credits
 
+SOC Toolkit is built on [Sooty](https://github.com/TheresAFewConors/Sooty) by TheresAFewConors and its contributors.
 
-
+Maintained by [Chayan Panchal](https://github.com/ChayanPanchal).
