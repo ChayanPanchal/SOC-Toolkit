@@ -1,10 +1,7 @@
-[![Generic badge](https://img.shields.io/badge/Made%20with-Python-blue.svg?style=flat-square)](https://GitHub.com/theresafewconors/sooty)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-green.svg?style=flat-square)](https://GitHub.com/theresafewconors/sooty)
-[![GitHub contributors](https://img.shields.io/github/contributors/theresafewconors/sooty.svg?style=flat-square)](https://GitHub.com/theresafewconors/sooty/graphs/contributors/)
-[![Generic badge](https://img.shields.io/badge/Built%20For-SOC%20Analyst's-olive.svg?style=flat-square)](https://GitHub.com/theresafewconors/sooty)
-[![Hits](https://hits.seeyoufarm.com/api/count/incr/badge.svgurl=https%3A%2F%2Fgithub.com%2Fgjbae1212%2Fhit-counter&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=hits&edge_flat=false)](https://hits.seeyoufarm.com)
-![Docker](https://img.shields.io/badge/Docker-Supported-blue)
-
+[![Made with Python](https://img.shields.io/badge/Made%20with-Python-blue.svg?style=flat-square)](https://www.python.org/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-green.svg?style=flat-square)](https://github.com/ChayanPanchal/SOC-Toolkit/pulls)
+[![GitHub contributors](https://img.shields.io/github/contributors/ChayanPanchal/SOC-Toolkit.svg?style=flat-square)](https://github.com/ChayanPanchal/SOC-Toolkit/graphs/contributors)
+[![Built for SOC Analysts](https://img.shields.io/badge/Built%20for-SOC%20Analysts-olive.svg?style=flat-square)](https://github.com/ChayanPanchal/SOC-Toolkit)
 
 
 
